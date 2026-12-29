@@ -31,8 +31,10 @@ export function RequestForm({ initialWebsite }: RequestFormProps) {
     }
 
     setStatus("submitting");
+    const backendUrl =
+      process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000";
     try {
-      const res = await fetch("/api/requests", {
+      const res = await fetch(`${backendUrl}/api/requests`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,4 +1,6 @@
--- Run this in your Supabase SQL Editor to create the requests table and RLS policy.
+-- Run this in your Supabase SQL Editor.
+-- Row Level Security is enabled with NO anonymous policies,
+-- so only the backend (using SUPABASE_SERVICE_ROLE_KEY) can insert rows.
 
 create table if not exists public.requests (
   id uuid primary key default gen_random_uuid(),
@@ -14,9 +16,4 @@ create table if not exists public.requests (
 
 alter table public.requests enable row level security;
 
--- Anonymous visitors can insert only. No select, update, or delete policies.
-create policy "Allow anonymous inserts"
-  on public.requests
-  for insert
-  to anon
-  with check (true);
+drop policy if exists "Allow anonymous inserts" on public.requests;
